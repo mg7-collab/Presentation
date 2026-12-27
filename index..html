@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07170c">
+<title>L’absorption de l’eau et des sels minéraux</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root{
+  --bg:#07150b;
+  --green:#8cc63e;
+  --lime:#c5ed63;
+  --cream:#f4f5e9;
+  --muted:#d0ddc9;
+  --panel:#142b19;
+  --water:#48c9ee;
+  --gold:#e7b94f;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+body{
+  color:var(--cream);
+  background:
+    radial-gradient(ellipse at 80% 10%,#3d6c2638,transparent 38%),
+    radial-gradient(ellipse at 10% 90%,#8ab53a20,transparent 40%),
+    linear-gradient(130deg,#06140a,#102817 55%,#06130a);
+  font-family:'DM Sans',sans-serif;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:
+    radial-gradient(circle at 20% 30%,#d8f5a0 1px,transparent 2px),
+    radial-gradient(circle at 80% 70%,#d8f5a0 1px,transparent 2px);
+  background-size:90px 90px,130px 130px;
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+  padding:6vh 7vw 12vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(35px);
+  transition:.65s ease;
+  overflow-y:auto;
+}
+
+.slide.active{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(0);
+  z-index:2;
+}
+
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  width:max-content;
+  max-width:100%;
+  padding:8px 16px 8px 9px;
+  margin-bottom:20px;
+  color:#fff;
+  font-weight:800;
+  border:1px solid #a5d64c75;
+  border-radius:30px;
+  background:linear-gradient(90deg,#315d17,#102618);
+  box-shadow:0 0 25px #8cc63e18;
+  font-size:14px;
+}
+
+.kicker b{
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  color:#12200b;
+  background:var(--lime);
+  border-radius:50%;
+}
+
+h1,h2{
+  font-family:'Playfair Display',serif;
+  line-height:1.12;
+}
+
+h1{
+  font-size:clamp(38px,5.7vw,78px);
+  max-width:850px;
+  margin-bottom:22px;
+}
+
+h2{
+  font-size:clamp(30px,4vw,54px);
+  margin-bottom:28px;
+}
+
+h3{
+  color:var(--lime);
+  font-size:21px;
+  margin-bottom:12px;
+}
+
+p,li{
+  color:var(--muted);
+  font-size:clamp(15px,1.35vw,19px);
+  line-height:1.7;
+}
+
+p{margin-bottom:15px}
+ul{padding-left:23px}
+li{margin:8px 0}
+strong{color:#fff}
+.accent{color:var(--lime)}
+.blue{color:var(--water)}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:45px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card{
+  padding:24px;
+  border:1px solid #d5edb522;
+  border-radius:18px;
+  background:linear-gradient(145deg,#27472b,#102318);
+  box-shadow:0 15px 40px #0004,inset 0 1px #ffffff12;
+  transition:.35s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  border-color:#b7e65d;
+}
+
+.number{
+  font-size:48px;
+  font-weight:800;
+  color:var(--lime);
+  margin-bottom:10px;
+  text-shadow:0 0 22px #b8e95a55;
+}
+
+.highlight{
+  padding:17px 20px;
+  border-left:4px solid var(--lime);
+  border-radius:0 13px 13px 0;
+  background:linear-gradient(90deg,#9acb321c,transparent);
+  margin-top:18px;
+  color:#e8f3df;
+  line-height:1.7;
+}
+
+.visual{
+  min-height:330px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  border-radius:24px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%,#568b302d,transparent 65%),
+    linear-gradient(145deg,#102819aa,#06160c88);
+  border:1px solid #c7e79d20;
+  box-shadow:0 20px 55px #0005,inset 0 0 40px #91c44b0c;
+}
+
+.visual:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(120deg,transparent 35%,#ffffff08 50%,transparent 65%);
+}
+
+.visual svg{
+  width:100%;
+  max-width:550px;
+  height:auto;
+  max-height:420px;
+  filter:drop-shadow(0 12px 16px #0006);
+}
+
+.float{animation:float 4s ease-in-out infinite}
+.pulse{animation:pulse 2s ease-in-out infinite}
+.flow{stroke-dasharray:9 12;animation:flow 1.4s linear infinite}
+.glow{filter:drop-shadow(0 0 9px #67d7ff)}
+.leaf{transform-box:fill-box;transform-origin:bottom center;animation:sway 5s ease-in-out infinite}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+@keyframes pulse{
+  0%,100%{opacity:.45}
+  50%{opacity:1}
+}
+@keyframes flow{to{stroke-dashoffset:-42}}
+@keyframes sway{
+  0%,100%{transform:rotate(-2deg)}
+  50%{transform:rotate(2deg)}
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(20px);
+  animation:reveal .7s forwards;
+}
+.active .reveal:nth-child(2){animation-delay:.12s}
+.active .reveal:nth-child(3){animation-delay:.24s}
+.active .reveal:nth-child(4){animation-delay:.36s}
+@keyframes reveal{to{opacity:1;transform:translateY(0)}}
+
+.label{
+  fill:#eaffcf;
+  font-size:14px;
+  font-weight:700;
+}
+
+.pill{
+  display:inline-block;
+  padding:7px 13px;
+  border:1px solid #a9d65c77;
+  border-radius:20px;
+  color:var(--lime);
+  background:#203a20;
+  font-size:13px;
+  margin:4px;
+}
+
+#controls{
+  position:fixed;
+  z-index:20;
+  bottom:0;
+  left:0;
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:17px 4%;
+  background:linear-gradient(transparent,#061009f2 40%);
+}
+
+button{
+  padding:11px 17px;
+  color:#fff;
+  background:#ffffff12;
+  border:1px solid #ffffff35;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:700;
+  transition:.25s;
+}
+button:hover{
+  color:#10200c;
+  background:var(--lime);
+  border-color:var(--lime);
+}
+
+#progress{
+  flex:1;
+  height:5px;
+  border-radius:20px;
+  overflow:hidden;
+  background:#ffffff25;
+}
+#bar{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#7cae2e,#d6f28b);
+  transition:.4s;
+}
+#counter{font-size:13px;color:var(--muted);white-space:nowrap}
+
+#notes{
+  display:none;
+  position:fixed;
+  z-index:30;
+  bottom:80px;
+  left:4%;
+  max-width:480px;
+  padding:17px;
+  background:#10271a;
+  border:1px solid #b6df7566;
+  border-radius:13px;
+  color:#d9e8d1;
+  line-height:1.6;
+}
+#notes.show{display:block}
+
+.small{font-size:13px;color:#b5c9ae}
+
+@media(max-width:750px){
+  .slide{padding:5vh 6vw 17vh}
+  .grid,.cards{grid-template-columns:1fr;gap:18px}
+  .visual{min-height:200px;max-height:30vh}
+  .card{padding:17px}
+  h2{margin-bottom:18px}
+  #controls{gap:7px;padding:12px 2%}
+  button{padding:9px 10px;font-size:11px}
+  #counter{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SVG DEFINITIONS -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+  <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#c5ed63"/>
+    <stop offset=".45" stop-color="#5eaa32"/>
+    <stop offset="1" stop-color="#174d24"/>
+  </linearGradient>
+  <linearGradient id="rootGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f5d69b"/>
+    <stop offset=".5" stop-color="#b98c54"/>
+    <stop offset="1" stop-color="#65452d"/>
+  </linearGradient>
+  <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d6faff"/>
+    <stop offset=".4" stop-color="#42bfe9"/>
+    <stop offset="1" stop-color="#075a9c"/>
+  </linearGradient>
+  <linearGradient id="cellGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d8ff83"/>
+    <stop offset=".5" stop-color="#70ad36"/>
+    <stop offset="1" stop-color="#245526"/>
+  </linearGradient>
+  <filter id="softGlow">
+    <feGaussianBlur stdDeviation="5" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+</svg>
+
+<!-- 01 COVER -->
+<section class="slide active">
+<div class="grid">
+<div>
+  <div class="kicker reveal">BIOLOGIE VÉGÉTALE</div>
+  <h1 class="reveal">L’absorption de l’eau <span class="accent">et des sels minéraux</span></h1>
+  <p class="reveal">Chez les plantes chlorophylliennes</p>
+  <div class="highlight reveal">
+    Présenté par : <strong>Zinab Abdelmoula</strong><br>
+    Classe : SVT<br>
+    Professeur : <strong>Mohemaad Azarwal</strong><br>
+    Date : <strong>30.12.2026</strong>
+  </div>
+</div>
+<div class="visual">
+<svg viewBox="0 0 500 500">
+  <ellipse cx="250" cy="415" rx="205" ry="38" fill="#573c22"/>
+  <path d="M30 420Q120 370 220 415T470 410" fill="none" stroke="#987044" stroke-width="12"/>
+  <path d="M250 330V90" stroke="#79a943" stroke-width="17" stroke-linecap="round"/>
+  <g class="leaf">
+    <path d="M250 175Q95 5 75 105Q95 235 250 175Z" fill="url(#leafGrad)" stroke="#c9ed86" stroke-width="2"/>
+    <path d="M250 175Q405 5 425 105Q405 235 250 175Z" fill="url(#leafGrad)" stroke="#c9ed86" stroke-width="2"/>
+    <path d="M250 175L105 110M250 175L390 110" stroke="#d5f39c" stroke-width="2" fill="none"/>
+  </g>
+  <path d="M250 330Q215 370 155 465M250 330Q290 380 355 465M250 345Q170 390 90 435M250 345Q335 390 420 435M250 365Q230 420 230 480" stroke="url(#rootGrad)" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <g stroke="#d4b37c" stroke-width="3">
+    <path d="M180 405L130 385M165 425L110 420M320 405L365 380M345 430L400 420M230 440L190 465"/>
+  </g>
+  <g fill="url(#waterGrad)" class="pulse">
+    <circle cx="95" cy="360" r="8"/><circle cx="390" cy="365" r="8"/>
+    <circle cx="155" cy="455" r="6"/><circle cx="345" cy="450" r="6"/>
+  </g>
+  <g fill="#d9e99d" opacity=".5">
+    <circle cx="120" cy="70" r="3"/><circle cx="370" cy="65" r="4"/>
+    <circle cx="430" cy="270" r="3"/>
+  </g>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- 02 INTRODUCTION -->
+<section class="slide">
+<div class="kicker"><b>1</b> INTRODUCTION</div>
+<h2>Comment une plante se nourrit-elle ?</h2>
+<div class="grid">
+<div>
+<p>Les plantes chlorophylliennes ont besoin d'eau et de sels minéraux pour assurer leur croissance et leur développement.</p>
+<p>Ces éléments sont principalement prélevés dans le sol grâce aux racines.</p>
+<div class="highlight">
+<strong>Problématique :</strong><br>
+Comment l'eau et les sels minéraux pénètrent-ils dans la plante et circulent-ils jusqu'aux feuilles ?
+</div>
+</div>
+<div class="visual">
+<svg viewBox="0 0 500 350">
+<circle cx="250" cy="170" r="130" fill="#17351e" stroke="#719b42" stroke-width="2"/>
+<path d="M250 185V55" stroke="#8fc34d" stroke-width="13"/>
+<path d="M250 105Q135 10 95 85Q140 185 250 105Z" fill="url(#leafGrad)" class="leaf"/>
+<path d="M250 105Q365 10 405 85Q360 185 250 105Z" fill="url(#leafGrad)" class="leaf"/>
+<path d="M250 185Q210 250 150 310M250 185Q290 250 350 310M250 205Q180 250 110 285M250 205Q320 250 390 285" stroke="url(#rootGrad)" stroke-width="7" fill="none"/>
+<path d="M250 295V145" stroke="#49c9ee" stroke-width="5" class="flow" fill="none"/>
+<g fill="#4fc9ee" class="pulse"><circle cx="100" cy="250" r="7"/><circle cx="400" cy="250" r="7"/></g>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- 03 NEEDS -->
+<section class="slide">
+<div class="kicker"><b>2</b> LES BESOINS NUTRITIFS</div>
+<h2>Les besoins de la plante</h2>
+<div class="cards">
+<div class="card reveal">
+<div class="number">H₂O</div>
+<h3>L'eau</h3>
+<p>Participe à la photosynthèse, au transport des substances et au maintien de la turgescence.</p>
+</div>
+<div class="card reveal">
+<div class="number">NPK</div>
+<h3>Sels minéraux</h3>
+<p>Les nitrates, phosphates, potassium et magnésium sont indispensables au fonctionnement cellulaire.</p>
+</div>
+<div class="card reveal">
+<div class="number">☀</div>
+<h3>Lumière</h3>
+<p>Fournit l'énergie nécessaire à la photosynthèse dans les organes chlorophylliens.</p>
+</div>
+</div>
+<div class="visual" style="min-height:150px;margin-top:20px">
+<svg viewBox="0 0 650 150">
+<circle cx="120" cy="70" r="35" fill="url(#waterGrad)" filter="url(#softGlow)"/>
+<text x="120" y="125" text-anchor="middle" class="label">EAU</text>
+<circle cx="325" cy="70" r="35" fill="#e6ad35" filter="url(#softGlow)"/>
+<circle cx="310" cy="58" r="8" fill="#fff2a3"/><circle cx="340" cy="82" r="8" fill="#fff2a3"/>
+<text x="325" y="125" text-anchor="middle" class="label">MINÉRAUX</text>
+<circle cx="530" cy="70" r="35" fill="#ffce42" filter="url(#softGlow)"/>
+<g stroke="#ffda67" stroke-width="4"><path d="M530 15V0M530 140V125M475 70H460M600 70H585M490 30L478 18M570 110L582 122M570 30L582 18M490 110L478 122"/></g>
+<text x="530" y="125" text-anchor="middle" class="label">LUMIÈRE</text>
+</svg>
+</div>
+</section>
+
+<!-- 04 ROOT -->
+<section class="slide">
+<div class="kicker"><b>3</b> ORGANE D'ABSORPTION</div>
+<h2>La racine : organe d'absorption</h2>
+<div class="grid">
+<div>
+<p>Les racines permettent à la plante de s'ancrer dans le sol et d'absorber l'eau et les éléments minéraux.</p>
+<ul>
+<li>La zone pilifère porte les poils absorbants.</li>
+<li>Les poils absorbants sont des extensions de cellules épidermiques.</li>
+<li>Ils augmentent la surface de contact avec le sol.</li>
+</ul>
+</div>
+<div class="visual">
+<svg viewBox="0 0 500 400">
+<path d="M250 0V180" stroke="#9cbd59" stroke-width="30" stroke-linecap="round"/>
+<path d="M250 165Q220 260 160 390M250 165Q280 260 350 390M250 195Q155 265 90 345M250 195Q350 265 415 345" stroke="url(#rootGrad)" stroke-width="12" fill="none" stroke-linecap="round"/>
+<g stroke="#d6bc8a" stroke-width="3">
+<path d="M220 220L155 190M205 250L120 240M185 285L100 300M280 220L345 190M300 255L390 235M320 285L405 310"/>
+</g>
+<g fill="#45c8ed" class="pulse"><circle cx="105" cy="150" r="7"/><circle cx="400" cy="170" r="7"/><circle cx="100" cy="350" r="6"/></g>
+<text x="300" y="60" class="label">Racine</text>
+<path d="M290 65L260 100" stroke="#d6e99c" stroke-width="2"/>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- 05 ROOT HAIRS -->
+<section class="slide">
+<div class="kicker"><b>4</b> LES POILS ABSORBANTS</div>
+<h2>Une grande surface d'échange</h2>
+<div class="grid">
+<div>
+<p>Les poils absorbants sont des cellules allongées qui augmentent considérablement la surface d'absorption des racines.</p>
+<div class="highlight">
+Plus la surface de contact avec la solution du sol est importante, plus les échanges peuvent être efficaces.
+</div>
+</div>
+<div class="visual">
+<svg viewBox="0 0 500 350">
+<rect x="120" y="100" width="180" height="145" rx="65" fill="url(#rootGrad)" stroke="#e8c995" stroke-width="3"/>
+<g stroke="#e7c894" stroke-width="8" stroke-linecap="round" fill="none">
+<path d="M145 110Q110 55 65 35M180 105Q165 45 175 15M220 100Q230 45 270 20M260 105Q315 65 355 55"/>
+<path d="M145 235Q100 280 75 325M190 245Q175 300 175 340M235 245Q260 300 290 330M275 230Q335 270 380 300"/>
+<path d="M120 150Q70 135 35 115M300 150Q365 130 420 115"/>
+</g>
+<g fill="url(#waterGrad)" class="pulse">
+<circle cx="55" cy="80" r="8"/><circle cx="400" cy="70" r="8"/>
+<circle cx="65" cy="270" r="7"/><circle cx="420" cy="250" r="7"/>
+</g>
+<text x="320" y="30" class="label">Poil absorbant</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- 06 OSMOSIS -->
+<section class="slide">
+<div class="kicker"><b>5</b> ABSORPTION DE L'EAU</div>
+<h2>L'osmose</h2>
+<div class="grid">
+<div>
+<p>L'osmose est le déplacement net de l'eau à travers une membrane semi-perméable, selon le gradient de potentiel hydrique.</p>
+<ul>
+<li>La membrane est sélective.</li>
+<li>L'eau se déplace vers le milieu où le potentiel hydrique est plus faible.</li>
+<li>Ce phénomène permet l'entrée de l'eau dans les cellules racinaires.</li>
+</ul>
+</div>
+<div class="visual">
+<svg viewBox="0 0 500 350">
+<rect x="20" y="40" width="205" height="245" rx="20" fill="#1479a633" stroke="#54c9ed" stroke-width="3"/>
+<rect x="275" y="40" width="205" height="245" rx="20" fill="#81a94325" stroke="#b7df73" stroke-width="3"/>
+<path d="M250 35V295" stroke="#e9f0d6" stroke-width="5" stroke-dasharray="5 7"/>
+<g fill="url(#waterGrad)">
+<circle cx="60" cy="90" r="11"/><circle cx="120" cy="150" r="11"/>
+<circle cx="180" cy="100" r="11"/><circle cx="75" cy="235" r="11"/>
+<circle cx="185" cy="225" r="11"/>
+</g>
+<g fill="#e6b84c"><circle cx="320" cy="100" r="6"/><circle cx="400" cy="180" r="6"/><circle cx="355" cy="235" r="6"/></g>
+<path d="M175 175H325" stroke="#bdeaff" stroke-width="5" class="flow"/>
+<path d="M305 158L328 175L305 192" stroke="#bdeaff" stroke-width="5" fill="none"/>
+<text x="120" y="320" class="label" text-anchor="middle">Solution du sol</text>
+<text x="375" y="320" class="label" text-anchor="middle">Cellule racinaire</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- 07 MINERAL SALTS -->
+<section class="slide">
+<div class="kicker"><b>6</b> ABSORPTION DES SELS MINÉRAUX</div>
+<h2>Les ions minéraux</h2>
+<div class="grid">
+<div>
+<p>Les ions minéraux dissous dans l'eau du sol pénètrent dans les cellules racinaires grâce à des mécanismes de transport sélectifs.</p>
+<div class="cards" style="grid-template-columns:1fr 1fr">
+<div class="card">
+<h3>Transport passif</h3>
+<p>Sans dépense directe d'énergie, dans le sens du gradient électrochimique.</p>
+</div>
+<div class="card">
+<h3>Transport actif</h3>
+<p>Utilise de l'énergie pour déplacer des ions contre leur gradient.</p>
+</div>
+</div>
+</div>
+<div class="visual">
+<svg viewBox="0 0 500 350">
+<rect x="40" y="95" width="420" height="155" rx="70" fill="url(#cellGrad)" opacity=".23" stroke="#b8e775" stroke-width="3"/>
+<path d="M250 90V255" stroke="#e1f0a1" stroke-width="8" stroke-dasharray="5 5"/>
+<g fill="#f3ad38" filter="url(#softGlow)">
+<circle cx="95" cy="140" r="13"/><circle cx="150" cy="205" r="13"/><circle cx="190" cy="135" r="13"/>
+</g>
+<g fill="#bd6be7" filter="url(#softGlow)">
+<circle cx="310" cy="140" r="13"/><circle cx="375" cy="205" r="13"/>
+</g>
+<g fill="#53d57d" filter="url(#softGlow)">
+<circle cx="420" cy="145" r="13"/>
+</g>
+<path d="M100 65H230" stroke="#c7ed70" stroke-width="4" class="flow"/>
+<path d="M210 48L235 65L210 82" stroke="#c7ed70" stroke-width="4" fill="none"/>
+<text x="250" y="300" class="label" text-anchor="middle">Membrane cellulaire</text>
+</svg>
+</div>
+</div>
+<p class="small">Exemples : NO₃⁻ nitrates · K⁺ potassium · Mg²⁺ magnésium</p>
+</section>
+
+<!-- 08 PATH -->
+<section class="slide">
+<div class="kicker"><b>7</b> TRAJET DANS LA RACINE</div>
+<h2>Le chemin de l'eau</h2>
+<div class="grid">
+<div>
+<p>L'eau et les ions traversent plusieurs tissus avant de rejoindre le xylème.</p>
+<ul>
+<li>Épiderme : première zone d'entrée.</li>
+<li>Cortex : passage à travers les tissus internes.</li>
+<li>Endoderme : contrôle sélectif du passage.</li>
+<li>Xylème : transport de la sève brute.</li>
+</ul>
+</div>
+<div class="visual">
+<svg viewBox="0 0 500 400">
+<circle cx="250" cy="195" r="165" fill="#b5c87a22" stroke="#b9d87b" stroke-width="16"/>
+<circle cx="250" cy="195" r="128" fill="#9d6d3a55" stroke="#d4ad71" stroke-width="15"/>
+<circle cx="250" cy="195" r="88" fill="#7fae4c55" stroke="#b6dc76" stroke-width="13"/>
+<circle cx="250" cy="195" r="43" fill="url(#waterGrad)" stroke="#c7f4ff" stroke-width="4"/>
+<g fill="#4fc8ed" class="pulse"><circle cx="100" cy="160" r="8"/><circle cx="380" cy="100" r="8"/><circle cx="390" cy="270" r="8"/></g>
+<path d="M90 160Q165 160 250 195" stroke="#4fc8ed" stroke-width="5" fill="none" class="flow"/>
+<text x="335" y="180" class="label">Xylème</text>
+<path d="M300 185L275 195" stroke="#d6e99c" stroke-width="2"/>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- 09 XYLEM -->
+<section class="slide">
+<div class="kicker"><b>8</b> LE X Y L È M E</div>
+<h2>La montée de la sève brute</h2>
+<div class="grid">
+<div>
+<p>Le xylème est un tissu conducteur qui transporte l'eau et les sels minéraux des racines vers les feuilles.</p>
+<p>La transpiration foliaire contribue à entraîner la montée de la colonne d'eau.</p>
+<div class="highlight">La sève brute contient principalement de l'eau et des ions minéraux.</div>
+</div>
+<div class="visual">
+<svg viewBox="0 0 500 400">
+<path d="M170 390V30M250 390V30M330 390V30" stroke="#bd9a65" stroke-width="20" opacity=".65"/>
+<path d="M170 380V45M250 380V45M330 380V45" stroke="url(#waterGrad)" stroke-width="10" class="flow"/>
+<g fill="#d7faff" class="pulse">
+<circle cx="170" cy="310" r="7"/><circle cx="250" cy="245" r="7"/>
+<circle cx="330" cy="170" r="7"/><circle cx="250" cy="90" r="7"/>
+</g>
+<path d="M250 380Q165 340 100 390M250 380Q335 340 400 390" stroke="url(#rootGrad)" stroke-width="8" fill="none"/>
+<path d="M250 50Q100 -10 70 70Q110 155 250 90Z" fill="url(#leafGrad)"/>
+<path d="M250 50Q400 -10 430 70Q390 155 250 90Z" fill="url(#leafGrad)"/>
+<text x="350" y="280" class="label">Xylème</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- 10 TRANSPIRATION -->
+<section class="slide">
+<div class="kicker"><b>9</b> LE RÔLE DE LA TRANSPIRATION</div>
+<h2>Le rôle des feuilles</h2>
+<div class="grid">
+<div>
+<p>La transpiration correspond à la perte d'eau sous forme de vapeur, principalement par les stomates.</p>
+<ul>
+<li>L'eau s'évapore dans les feuilles.</li>
+<li>La vapeur diffuse vers l'atmosphère.</li>
+<li>Cette perte d'eau favorise l'aspiration de la sève brute.</li>
+</ul>
+</div>
+<div class="visual">
+<svg viewBox="0 0 500 350">
+<path d="M250 320V155" stroke="#8ab34b" stroke-width="16"/>
+<path d="M250 290V180" stroke="#43c8ed" stroke-width="6" class="flow"/>
+<path d="M245 155Q100 30 55 115Q115 235 245 155Z" fill="url(#leafGrad)" stroke="#c9ed86" stroke-width="3"/>
+<path d="M255 155Q400 30 445 115Q385 235 255 155Z" fill="url(#leafGrad)" stroke="#c9ed86" stroke-width="3"/>
+<g stroke="#70d5f5" stroke-width="4" fill="none" class="flow">
+<path d="M130 90Q95 40 125 10"/>
+<path d="M360 90Q400 40 375 10"/>
+<path d="M420 120Q470 80 480 45"/>
+</g>
+<g fill="#a6eaff" class="pulse"><circle cx="130" cy="30" r="5"/><circle cx="375" cy="35" r="5"/></g>
+<text x="250" y="25" class="label" text-anchor="middle">Vapeur d'eau</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- 11 FACTORS -->
+<section class="slide">
+<div class="kicker"><b>10</b> LES FACTEURS INFLUENÇANT L'ABSORPTION</div>
+<h2>Les facteurs du milieu</h2>
+<div class="cards">
+<div class="card"><div class="number">💧</div><h3>Humidité</h3><p>La disponibilité de l'eau dans le sol.</p></div>
+<div class="card"><div class="number">🌡</div><h3>Température</h3><p>Influence l'activité des cellules racinaires.</p></div>
+<div class="card"><div class="number">●</div><h3>Sels minéraux</h3><p>Leur disponibilité dans la solution du sol.</p></div>
+<div class="card"><div class="number">◉</div><h3>Oxygène</h3><p>Nécessaire à la respiration des racines.</p></div>
+<div class="card"><div class="number">🌱</div><h3>État des racines</h3><p>Des racines saines favorisent les échanges.</p></div>
+<div class="card"><div class="number">✦</div><h3>Équilibre</h3><p>Plusieurs facteurs agissent ensemble.</p></div>
+</div>
+</section>
+
+<!-- 12 EXPERIMENT -->
+<section class="slide">
+<div class="kicker"><b>11</b> EXPÉRIENCE SCIENTIFIQUE</div>
+<h2>Mettre en évidence l'absorption d'eau</h2>
+<div class="grid">
+<div>
+<h3>Objectif</h3>
+<p>Observer l'absorption de l'eau par les racines.</p>
+<h3>Matériel</h3>
+<p>Une jeune plante, un récipient gradué, de l'eau et une fine couche d'huile.</p>
+<h3>Protocole</h3>
+<p>Placer les racines dans l'eau, protéger la surface avec l'huile et noter le niveau initial. Observer son évolution.</p>
+<div class="highlight">
+Résultat attendu : une baisse du niveau d'eau dans le montage avec plante, comparée à un témoin sans plante.
+</div>
+</div>
+<div class="visual">
+<svg viewBox="0 0 500 400">
+<path d="M55 130V320Q55 350 85 350H205Q235 350 235 320V130" fill="none" stroke="#e8edda" stroke-width="6"/>
+<path d="M63 190H227V320Q227 342 205 342H85Q63 342 63 320Z" fill="#3abbe655"/>
+<path d="M63 185H227" stroke="#49c8ed" stroke-width="4"/>
+<path d="M63 177H227" stroke="#e8bf67" stroke-width="5"/>
+<path d="M145 180V60" stroke="#8ebd4c" stroke-width="9"/>
+<path d="M145 100Q80 20 45 75Q75 145 145 100Z" fill="url(#leafGrad)"/>
+<path d="M145 100Q210 20 245 75Q215 145 145 100Z" fill="url(#leafGrad)"/>
+<path d="M145 185Q115 250 100 320M145 185Q175 250 195 320" stroke="url(#rootGrad)" stroke-width="5" fill="none"/>
+<path d="M285 130V320Q285 350 315 350H435Q465 350 465 320V130" fill="none" stroke="#e8edda" stroke-width="6"/>
+<path d="M293 220H457V320Q457 342 435 342H315Q293 342 293 320Z" fill="#3abbe655"/>
+<path d="M293 215H457" stroke="#49c8ed" stroke-width="4"/>
+<path d="M293 207H457" stroke="#e8bf67" stroke-width="5"/>
+<path d="M375 205V145" stroke="#4dc9ef" stroke-width="5" class="flow"/>
+<path d="M360 165L375 140L390 165" stroke="#4dc9ef" stroke-width="4" fill="none"/>
+<text x="145" y="385" class="label" text-anchor="middle">Avec plante</text>
+<text x="375" y="385" class="label" text-anchor="middle">Témoin</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- 13 IMPORTANCE -->
+<section class="slide">
+<div class="kicker"><b>12</b> IMPORTANCE BIOLOGIQUE</div>
+<h2>Pourquoi l'absorption est-elle essentielle ?</h2>
+<div class="cards">
+<div class="card">
+<div class="number">01</div>
+<h3>Photosynthèse</h3>
+<p>L'eau participe aux réactions lumineuses de la photosynthèse.</p>
+</div>
+<div class="card">
+<div class="number">02</div>
+<h3>Croissance</h3>
+<p>L'eau permet l'expansion cellulaire et les ions participent à la formation des tissus.</p>
+</div>
+<div class="card">
+<div class="number">03</div>
+<h3>Fonctionnement</h3>
+<p>Les sels minéraux contribuent à l'activité des enzymes et à l'équilibre des cellules.</p>
+</div>
+</div>
+<div class="visual" style="min-height:160px;margin-top:20px">
+<svg viewBox="0 0 600 160">
+<path d="M300 145V65" stroke="#88b64b" stroke-width="12"/>
+<path d="M300 85Q190 0 140 60Q180 145 300 85Z" fill="url(#leafGrad)"/>
+<path d="M300 85Q410 0 460 60Q420 145 300 85Z" fill="url(#leafGrad)"/>
+<path d="M300 145Q260 150 220 160M300 145Q340 150 380 160" stroke="#d1aa6c" stroke-width="6" fill="none"/>
+<g fill="#b5ed5c" class="pulse"><circle cx="90" cy="60" r="5"/><circle cx="510" cy="70" r="5"/></g>
+</svg>
+</div>
+</section>
+
+<!-- 14 CONCLUSION -->
+<section class="slide">
+<div class="kicker"><b>13</b> CONCLUSION</div>
+<h2>De la solution du sol à la plante entière</h2>
+<div class="cards">
+<div class="card">
+<div class="number">1</div>
+<h3>Absorption</h3>
+<p>L'eau entre notamment par osmose et les ions par des transports sélectifs.</p>
+</div>
+<div class="card">
+<div class="number">2</div>
+<h3>Transport</h3>
+<p>L'eau et les ions rejoignent le xylème.</p>
+</div>
+<div class="card">
+<div class="number">3</div>
+<h3>Distribution</h3>
+<p>La sève brute monte vers les feuilles, notamment grâce à la transpiration.</p>
+</div>
+</div>
+<div class="highlight">
+L'absorption racinaire est indispensable à la nutrition minérale, à la photosynthèse et à la croissance des plantes.
+</div>
+<div class="grid" style="margin-top:25px">
+<div>
+<h2 class="accent">Merci pour votre attention !</h2>
+<p>Des racines aux feuilles, l'eau assure la vie de la plante.</p>
+</div>
+<div class="visual" style="min-height:180px">
+<svg viewBox="0 0 400 220">
+<path d="M200 180V50" stroke="#8dbb4e" stroke-width="13"/>
+<path d="M200 95Q95 5 60 65Q100 150 200 95Z" fill="url(#leafGrad)"/>
+<path d="M200 95Q305 5 340 65Q300 150 200 95Z" fill="url(#leafGrad)"/>
+<path d="M200 180Q150 195 110 215M200 180Q250 195 290 215" stroke="url(#rootGrad)" stroke-width="7" fill="none"/>
+</svg>
+</div>
+</div>
+</section>
+
+<div id="notes"></div>
+
+<div id="controls">
+<button onclick="previous()">← Précédent</button>
+<div id="progress"><div id="bar"></div></div>
+<span id="counter">01 / 14</span>
+<button onclick="toggleNotes()">Notes</button>
+<button onclick="fullscreen()">Plein écran</button>
+<button onclick="next()">Suivant →</button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let current=0;
+
+const notes=[
+"Présentez le sujet et annoncez le parcours de l'eau dans la plante.",
+"Posez la problématique : comment l'eau et les ions pénètrent-ils dans la plante ?",
+"Expliquez les besoins en eau et en éléments minéraux.",
+"Présentez les racines et la zone pilifère.",
+"Expliquez le rôle des poils absorbants dans l'augmentation de la surface d'échange.",
+"Définissez l'osmose et le déplacement de l'eau.",
+"Comparez le transport passif et le transport actif.",
+"Décrivez les tissus traversés par l'eau dans la racine.",
+"Expliquez le rôle du xylème dans le transport de la sève brute.",
+"Présentez la transpiration stomatique.",
+"Expliquez l'effet des facteurs du milieu sur l'absorption.",
+"Décrivez le protocole et le rôle du montage témoin.",
+"Reliez l'absorption à la photosynthèse et à la croissance.",
+"Résumez les trois étapes : absorption, transport et distribution."
+];
+
+function showSlide(n){
+  current=Math.max(0,Math.min(n,slides.length-1));
+  slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+  document.getElementById('counter').textContent=
+    String(current+1).padStart(2,'0')+" / "+slides.length;
+  document.getElementById('bar').style.width=
+    ((current+1)/slides.length*100)+"%";
+  document.getElementById('notes').textContent=notes[current];
+}
+
+function next(){showSlide(current+1)}
+function previous(){showSlide(current-1)}
+
+function fullscreen(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen?.();
+  }else{
+    document.exitFullscreen?.();
+  }
+}
+
+function toggleNotes(){
+  document.getElementById('notes').classList.toggle('show');
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==="ArrowRight"||e.key===" "){
+    e.preventDefault();next();
+  }
+  if(e.key==="ArrowLeft"){
+    e.preventDefault();previous();
+  }
+  if(e.key==="Home")showSlide(0);
+  if(e.key==="End")showSlide(slides.length-1);
+});
+
+showSlide(0);
+</script>
+</body>
+</html>
+
